@@ -1,0 +1,145 @@
+Grammar
+
+    0 $accept: prog $end
+
+    1 prog: stmt
+
+    2 stmt: /* empty */
+    3     | expr SEMI stmt
+    4     | expr SEMI NL stmt
+
+    5 expr: NUM
+    6     | STR
+    7     | OTHER
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256)
+NUM (258) 5
+STR (259) 6
+SEMI (260) 3 4
+NL (261) 4
+OTHER (262) 7
+
+
+Nonterminals, with rules where they appear
+
+$accept (8)
+    on left: 0
+prog (9)
+    on left: 1, on right: 0
+stmt (10)
+    on left: 2 3 4, on right: 1 3 4
+expr (11)
+    on left: 5 6 7, on right: 3 4
+
+
+state 0
+
+    0 $accept: . prog $end
+
+    NUM    shift, and go to state 1
+    STR    shift, and go to state 2
+    OTHER  shift, and go to state 3
+
+    $default  reduce using rule 2 (stmt)
+
+    prog  go to state 4
+    stmt  go to state 5
+    expr  go to state 6
+
+
+state 1
+
+    5 expr: NUM .
+
+    $default  reduce using rule 5 (expr)
+
+
+state 2
+
+    6 expr: STR .
+
+    $default  reduce using rule 6 (expr)
+
+
+state 3
+
+    7 expr: OTHER .
+
+    $default  reduce using rule 7 (expr)
+
+
+state 4
+
+    0 $accept: prog . $end
+
+    $end  shift, and go to state 7
+
+
+state 5
+
+    1 prog: stmt .
+
+    $default  reduce using rule 1 (prog)
+
+
+state 6
+
+    3 stmt: expr . SEMI stmt
+    4     | expr . SEMI NL stmt
+
+    SEMI  shift, and go to state 8
+
+
+state 7
+
+    0 $accept: prog $end .
+
+    $default  accept
+
+
+state 8
+
+    3 stmt: expr SEMI . stmt
+    4     | expr SEMI . NL stmt
+
+    NUM    shift, and go to state 1
+    STR    shift, and go to state 2
+    NL     shift, and go to state 9
+    OTHER  shift, and go to state 3
+
+    $default  reduce using rule 2 (stmt)
+
+    stmt  go to state 10
+    expr  go to state 6
+
+
+state 9
+
+    4 stmt: expr SEMI NL . stmt
+
+    NUM    shift, and go to state 1
+    STR    shift, and go to state 2
+    OTHER  shift, and go to state 3
+
+    $default  reduce using rule 2 (stmt)
+
+    stmt  go to state 11
+    expr  go to state 6
+
+
+state 10
+
+    3 stmt: expr SEMI stmt .
+
+    $default  reduce using rule 3 (stmt)
+
+
+state 11
+
+    4 stmt: expr SEMI NL stmt .
+
+    $default  reduce using rule 4 (stmt)

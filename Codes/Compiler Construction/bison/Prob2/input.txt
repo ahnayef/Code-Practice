@@ -1,0 +1,6 @@
+int;
+    string
+232;
+    number
+
+
