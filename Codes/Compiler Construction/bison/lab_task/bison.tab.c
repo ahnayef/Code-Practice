@@ -112,8 +112,8 @@ enum yysymbol_kind_t
   YYSYMBOL_EOL = 5,                        /* EOL  */
   YYSYMBOL_YYACCEPT = 6,                   /* $accept  */
   YYSYMBOL_input = 7,                      /* input  */
-  YYSYMBOL_expr = 8,                       /* expr  */
-  YYSYMBOL_expr_start = 9                  /* expr_start  */
+  YYSYMBOL_line = 8,                       /* line  */
+  YYSYMBOL_expr = 9                        /* expr  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -500,7 +500,7 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    14,    14,    16,    20,    23,    29,    32
+       0,    14,    14,    16,    20,    21,    27,    30
 };
 #endif
 
@@ -517,7 +517,7 @@ static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
 static const char *const yytname[] =
 {
   "\"end of file\"", "error", "\"invalid token\"", "NUM", "PLUS", "EOL",
-  "$accept", "input", "expr", "expr_start", YY_NULLPTR
+  "$accept", "input", "line", "expr", YY_NULLPTR
 };
 
 static const char *
@@ -541,7 +541,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      -4,     0,    -4,    -1,    -4,    -3,    -4,     2,    -4,    -4
+      -4,     0,    -4,    -4,    -4,    -4,    -3,     1,    -4,    -4
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -549,7 +549,7 @@ static const yytype_int8 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       2,     0,     1,     6,     3,     0,     4,     0,     5,     7
+       2,     0,     1,     6,     4,     3,     0,     0,     5,     7
 };
 
 /* YYPGOTO[NTERM-NUM].  */
@@ -561,7 +561,7 @@ static const yytype_int8 yypgoto[] =
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-       0,     1,     4,     5
+       0,     1,     5,     6
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -569,19 +569,19 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-       2,     7,     8,     3,     6,     9
+       2,     7,     8,     3,     9,     4
 };
 
 static const yytype_int8 yycheck[] =
 {
-       0,     4,     5,     3,     5,     3
+       0,     4,     5,     3,     3,     5
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,     7,     0,     3,     8,     9,     5,     4,     5,     3
+       0,     7,     0,     3,     5,     8,     9,     4,     5,     3
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
@@ -593,7 +593,7 @@ static const yytype_int8 yyr1[] =
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
-       0,     2,     0,     2,     2,     2,     1,     3
+       0,     2,     0,     2,     1,     2,     1,     3
 };
 
 
@@ -1056,40 +1056,32 @@ yyreduce:
   YY_REDUCE_PRINT (yyn);
   switch (yyn)
     {
-  case 4: /* expr: NUM EOL  */
-#line 20 "bison.y"
-              {
-          printf("Result: %d\n", yyvsp[-1]);
-      }
+  case 5: /* line: expr EOL  */
+#line 21 "bison.y"
+                   {
+                    printf("Result: %d\n", yyvsp[-1]);
+            }
 #line 1065 "bison.tab.c"
     break;
 
-  case 5: /* expr: expr_start EOL  */
-#line 23 "bison.y"
-                     {
-          printf("Result: %d\n", yyvsp[-1]);
+  case 6: /* expr: NUM  */
+#line 27 "bison.y"
+                {
+          yyval = yyvsp[0];
       }
 #line 1073 "bison.tab.c"
     break;
 
-  case 6: /* expr_start: NUM  */
-#line 29 "bison.y"
-          {
-          yyval = yyvsp[0];
+  case 7: /* expr: expr PLUS NUM  */
+#line 30 "bison.y"
+                        {
+          yyval = yyvsp[-2] + yyvsp[0];
       }
 #line 1081 "bison.tab.c"
     break;
 
-  case 7: /* expr_start: expr_start PLUS NUM  */
-#line 32 "bison.y"
-                          {
-          yyval = yyvsp[-2] + yyvsp[0];
-      }
-#line 1089 "bison.tab.c"
-    break;
 
-
-#line 1093 "bison.tab.c"
+#line 1085 "bison.tab.c"
 
       default: break;
     }
@@ -1282,7 +1274,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 37 "bison.y"
+#line 35 "bison.y"
 
 
 int yyerror(const char *s) {
@@ -1291,7 +1283,7 @@ int yyerror(const char *s) {
 }
 
 int main() {
-    printf("Enter expressions (e.g. 2 + 1):\n");
+    printf("Enter expressions (new lines inside an expression are allowed):\n");
     yyparse();
     return 0;
 }

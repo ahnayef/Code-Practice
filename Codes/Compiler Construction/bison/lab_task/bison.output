@@ -1,25 +1,22 @@
-State 3 conflicts: 1 shift/reduce
-
-
 Grammar
 
     0 $accept: input $end
 
     1 input: %empty
-    2      | input expr
+    2      | input line
 
-    3 expr: NUM EOL
-    4     | expr_start EOL
+    3 line: EOL
+    4     | expr EOL
 
-    5 expr_start: NUM
-    6           | expr_start PLUS NUM
+    5 expr: NUM
+    6     | expr PLUS NUM
 
 
 Terminals, with rules where they appear
 
     $end (0) 0
     error (256)
-    NUM (258) 3 5 6
+    NUM (258) 5 6
     PLUS (259) 6
     EOL (260) 3 4
 
@@ -31,10 +28,10 @@ Nonterminals, with rules where they appear
     input (7)
         on left: 1 2
         on right: 0 2
-    expr (8)
+    line (8)
         on left: 3 4
         on right: 2
-    expr_start (9)
+    expr (9)
         on left: 5 6
         on right: 4 6
 
@@ -51,13 +48,14 @@ State 0
 State 1
 
     0 $accept: input . $end
-    2 input: input . expr
+    2 input: input . line
 
     $end  shift, and go to state 2
     NUM   shift, and go to state 3
+    EOL   shift, and go to state 4
 
-    expr        go to state 4
-    expr_start  go to state 5
+    line  go to state 5
+    expr  go to state 6
 
 
 State 2
@@ -69,54 +67,50 @@ State 2
 
 State 3
 
-    3 expr: NUM . EOL
-    5 expr_start: NUM .
+    5 expr: NUM .
 
-    EOL  shift, and go to state 6
-
-    EOL       [reduce using rule 5 (expr_start)]
-    $default  reduce using rule 5 (expr_start)
+    $default  reduce using rule 5 (expr)
 
 
 State 4
 
-    2 input: input expr .
+    3 line: EOL .
 
-    $default  reduce using rule 2 (input)
+    $default  reduce using rule 3 (line)
 
 
 State 5
 
-    4 expr: expr_start . EOL
-    6 expr_start: expr_start . PLUS NUM
+    2 input: input line .
+
+    $default  reduce using rule 2 (input)
+
+
+State 6
+
+    4 line: expr . EOL
+    6 expr: expr . PLUS NUM
 
     PLUS  shift, and go to state 7
     EOL   shift, and go to state 8
 
 
-State 6
-
-    3 expr: NUM EOL .
-
-    $default  reduce using rule 3 (expr)
-
-
 State 7
 
-    6 expr_start: expr_start PLUS . NUM
+    6 expr: expr PLUS . NUM
 
     NUM  shift, and go to state 9
 
 
 State 8
 
-    4 expr: expr_start EOL .
+    4 line: expr EOL .
 
-    $default  reduce using rule 4 (expr)
+    $default  reduce using rule 4 (line)
 
 
 State 9
 
-    6 expr_start: expr_start PLUS NUM .
+    6 expr: expr PLUS NUM .
 
-    $default  reduce using rule 6 (expr_start)
+    $default  reduce using rule 6 (expr)

@@ -12,24 +12,21 @@
 %%
 
 input:
-      /* empty */
-    | input expr
+        | input line
     ;
+
+line:
+            EOL
+        | expr EOL {
+                    printf("Result: %d\n", $1);
+            }
+        ;
 
 expr:
-      NUM EOL {
-          printf("Result: %d\n", $1);
-      }
-    | expr_start EOL {
-          printf("Result: %d\n", $1);
-      }
-    ;
-
-expr_start:
-      NUM {
+            NUM {
           $$ = $1;
       }
-    | expr_start PLUS NUM {
+        | expr PLUS NUM {
           $$ = $1 + $3;
       }
     ;
@@ -42,7 +39,7 @@ int yyerror(const char *s) {
 }
 
 int main() {
-    printf("Enter expressions (e.g. 2 + 1):\n");
+    printf("Enter expressions (new lines inside an expression are allowed):\n");
     yyparse();
     return 0;
 }

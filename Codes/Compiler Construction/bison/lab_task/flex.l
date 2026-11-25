@@ -17,11 +17,15 @@
     return NUM;
 }
 
-"+"     { return PLUS; }
+"+"     {
+    return PLUS;
+}
 
-\r?\n   { return EOL; }
+\r?\n[ \t]*/[+]    { }
+\r?\n return EOL;
 
-[ \t]+  { }
+
+[ \t]+   { }
 
 .       { errorMessage(); }
 
